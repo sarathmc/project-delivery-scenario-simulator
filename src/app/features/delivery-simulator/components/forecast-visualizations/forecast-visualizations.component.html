@@ -1,0 +1,22 @@
+<section class="visual-grid" aria-label="Forecast charts">
+  <article class="panel chart-card">
+    <div class="chart-heading"><div><p class="eyebrow">Delivery forecast</p><h2>Baseline vs. revised</h2></div><span class="chart-icon">↗</span></div>
+    <div class="chart-area"><canvas baseChart [data]="deliveryData()" [options]="barOptions" [type]="'bar'" aria-label="Bar chart comparing baseline and revised calendar-day duration"></canvas></div>
+    <p class="chart-summary">Baseline {{ baseline().deliveryDurationCalendarDays }} days · Revised {{ forecast().deliveryDurationCalendarDays }} days. Calendar days include weekends.</p>
+  </article>
+  <article class="panel chart-card">
+    <div class="chart-heading"><div><p class="eyebrow">Scope impact</p><h2>Workload distribution</h2></div><span class="chart-icon chart-icon--gold">＋</span></div>
+    <div class="chart-area"><canvas baseChart [data]="workloadData()" [options]="barOptions" [type]="'bar'" aria-label="Bar chart of remaining work, added scope and adjusted total"></canvas></div>
+    <p class="chart-summary">{{ inputs().remainingWorkload }} points remaining + {{ forecast().adjustedWorkload - inputs().remainingWorkload | number:'1.0-1' }} added scope = {{ forecast().adjustedWorkload | number:'1.0-1' }} adjusted points.</p>
+  </article>
+  <article class="panel chart-card">
+    <div class="chart-heading"><div><p class="eyebrow">Sprint progression</p><h2>Remaining workload</h2></div><span class="chart-icon">⌁</span></div>
+    <div class="chart-area"><canvas baseChart [data]="timelineData()" [options]="lineOptions" [type]="'line'" aria-label="Line chart showing remaining work across estimated sprints"></canvas></div>
+    <p class="chart-summary">Modeled burn-down over {{ forecast().estimatedSprints }} sprints at {{ forecast().effectiveSprintCapacity }} points of total-team capacity per sprint.</p>
+  </article>
+  <article class="panel chart-card">
+    <div class="chart-heading"><div><p class="eyebrow">Team capacity</p><h2>Utilized vs. buffer</h2></div><span class="chart-icon chart-icon--green">◉</span></div>
+    <div class="chart-area chart-area--doughnut"><canvas baseChart [data]="capacityData()" [options]="doughnutOptions" [type]="'doughnut'" aria-label="Doughnut chart of utilized sprint capacity and modeled buffer"></canvas></div>
+    <p class="chart-summary">{{ forecast().capacityUtilizationPercent | number:'1.0-1' }}% modeled utilization; the remainder is capacity left after sprint rounding.</p>
+  </article>
+</section>

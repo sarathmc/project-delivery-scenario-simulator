@@ -1,0 +1,6 @@
+.note-panel { padding: 1.25rem; }
+.note-title { display: flex; align-items: center; gap: .65rem; margin-bottom: .7rem; }
+.note-title h2 { margin: 0; font-size: 1rem; }
+.note-mark { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: .6rem; background: #eaf3ff; color: #3879c5; }
+ul { display: grid; gap: .55rem; margin: 0; padding-left: 1.1rem; color: var(--color-muted); font-size: .79rem; line-height: 1.5; }
+strong { color: var(--color-ink); }

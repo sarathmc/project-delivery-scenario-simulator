@@ -1,0 +1,13 @@
+.visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.chart-card { min-width: 0; padding: 1.25rem; }
+.chart-heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .85rem; }
+.eyebrow { margin: 0 0 .25rem; color: var(--color-muted); font-size: .66rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+h2 { margin: 0; color: var(--color-ink); font-size: 1rem; letter-spacing: -.02em; }
+.chart-icon { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .65rem; background: #eaf3ff; color: #3879c5; font-size: 1.2rem; }
+.chart-icon--gold { background: #fff5e3; color: #bd7c19; }
+.chart-icon--green { background: #e8f7ef; color: #2a9460; }
+.chart-area { position: relative; min-width: 0; height: 205px; }
+.chart-area canvas { display: block; width: 100% !important; max-width: 100%; }
+.chart-area--doughnut { height: 205px; }
+.chart-summary { min-height: 2rem; margin: .8rem 0 0; color: var(--color-muted); font-size: .74rem; line-height: 1.5; }
+@media (max-width: 680px) { .visual-grid { grid-template-columns: 1fr; } .chart-card { padding: 1rem; } .chart-area { height: 190px; } }

@@ -1,0 +1,41 @@
+import { ScenarioRepository } from './scenario.repository';
+import { StorageAdapter } from './storage.adapter';
+import { DEFAULT_SCENARIO_INPUTS, ScenarioSnapshot } from '../domain/models/scenario.model';
+
+describe('ScenarioRepository', () => {
+  let repository: ScenarioRepository;
+
+  beforeEach(() => {
+    localStorage.clear();
+    repository = new ScenarioRepository(new StorageAdapter());
+  });
+
+  afterEach(() => localStorage.clear());
+
+  it('saves and restores only validated current inputs', () => {
+    const inputs = { ...DEFAULT_SCENARIO_INPUTS, remainingWorkload: 310 };
+
+    expect(repository.saveCurrent(inputs)).toBeTrue();
+    expect(repository.loadCurrent()).toEqual(inputs);
+
+    localStorage.setItem('delivery-simulator.current-scenario', '{malformed');
+    expect(repository.loadCurrent()).toBeNull();
+    expect(repository.restoreWarning).toContain('could not be read');
+  });
+
+  it('persists named scenarios and filters malformed snapshots on restore', () => {
+    const scenario: ScenarioSnapshot = {
+      id: 'scenario-1',
+      name: 'Higher scope',
+      inputs: { ...DEFAULT_SCENARIO_INPUTS, scopeIncreaseFraction: 0.3 },
+      createdAt: '2024-01-01T00:00:00.000Z',
+      updatedAt: '2024-01-01T00:00:00.000Z',
+    };
+
+    expect(repository.saveScenarios([scenario])).toBeTrue();
+    expect(repository.loadScenarios()).toEqual([scenario]);
+
+    localStorage.setItem('delivery-simulator.saved-scenarios', JSON.stringify([scenario, { id: 'bad' }]));
+    expect(repository.loadScenarios()).toEqual([scenario]);
+  });
+});

@@ -1,0 +1,19 @@
+.controls-panel { padding: 1.4rem; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+.eyebrow { margin: 0 0 .35rem; color: var(--color-accent); font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.025em; }
+.text-button { border: 0; background: transparent; color: var(--color-accent); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; padding: .3rem; }
+.control-list { display: grid; gap: 1.2rem; }
+.range-control { display: grid; gap: .55rem; }
+.control-heading { display: flex; justify-content: space-between; align-items: center; gap: .7rem; font-size: .86rem; }
+.control-heading strong { color: var(--color-ink); font-size: .83rem; font-variant-numeric: tabular-nums; }
+.range-ends { display: flex; justify-content: space-between; color: var(--color-muted); font-size: .7rem; }
+input[type='range'] { width: 100%; accent-color: var(--color-accent); cursor: pointer; }
+.select-control { display: grid; gap: .5rem; }
+select, input[type='date'] { width: 100%; border: 1px solid var(--color-border); border-radius: .65rem; background: #fff; padding: .65rem .75rem; color: var(--color-ink); font: inherit; font-size: .86rem; }
+.toggle-control { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--color-border); padding-top: 1rem; cursor: pointer; }
+.toggle-control strong, .toggle-control small { display: block; }
+.toggle-control strong { font-size: .86rem; }
+.toggle-control small { margin-top: .2rem; color: var(--color-muted); font-size: .72rem; }
+.toggle-control input { width: 2.5rem; height: 1.35rem; accent-color: var(--color-accent); }
+:host input:focus-visible, :host select:focus-visible, :host button:focus-visible { outline: 3px solid #9cc8ff; outline-offset: 3px; }

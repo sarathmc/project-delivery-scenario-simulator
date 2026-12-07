@@ -1,0 +1,41 @@
+# Angular Security Advisory Verification
+
+**Verified:** 2026-12-06 against GitHub Advisory Database pages/API and the project’s `npm audit --omit=dev` evidence.  
+**Conclusion:** Angular 22 framework candidate `22.3.2` is later than the listed fixed thresholds for every applicable advisory; `GHSA-jfgx-762w-99vr` does not list Angular 22 as affected. This is not proof of a clean target production audit. The candidate graph has not been installed or audited, and this phase expressly does not do so.
+
+## Scope and method
+
+The current audit identifies seven direct Angular package records at `19.2.25` and 11 advisories. The actual advisory issues affect `@angular/common`, `@angular/compiler`, `@angular/core`, and `@angular/router`; additional direct records such as forms and platform-browser packages are reported through the npm dependency/audit graph. Do not interpret each direct record as a separate vulnerable implementation or treat an inherited path as a separate GHSA.
+
+The ranges below summarize the advisory’s branch-specific ranges: the current baseline is affected through Angular `19.2.25`; later supported lines are affected from their branch introduction until the branch-specific fix. Prerelease lower bounds differ among advisories; links are authoritative for the exact full ranges. Fixed releases are minimums, not recommended endpoint pins. A later supported compatible package set is required.
+
+## Advisory-by-advisory findings
+
+| Advisory / affected package | Vulnerable ranges / minimum fixed versions | Angular 22.3.2 status | Additional dependency changes required? |
+| --- | --- | --- | --- |
+| [GHSA-48r7-hpm6-gfxm](https://github.com/advisories/GHSA-48r7-hpm6-gfxm) — `@angular/common` | `<=19.2.25`; 20.x `<20.3.25`; 21.x `<21.2.17`; 22.x `<22.0.1`. Fixed: `20.3.25`, `21.2.17`, `22.0.1`. | **Advisory threshold satisfied** by 22.3.2. | No non-Angular fix indicated. Align the Angular framework package set; validate final full production graph. |
+| [GHSA-39pv-4j6c-2g6v](https://github.com/advisories/GHSA-39pv-4j6c-2g6v) — `@angular/common` | `<=19.2.25`; 20.x `<20.3.25`; 21.x `<21.2.17`; 22.x `<22.0.1`. Fixed: `20.3.25`, `21.2.17`, `22.0.1`. | **Advisory threshold satisfied** by 22.3.2. | No third-party fix indicated; align Angular family. This issue concerns HTTP transfer-cache behavior/SSR; lack of SSR does not clear the audit finding. |
+| [GHSA-jhpw-976m-542j](https://github.com/advisories/GHSA-jhpw-976m-542j) — `@angular/common` | `<=19.2.25`; 20.x `<20.3.27`; 21.x `<21.2.19`; 22.x `<22.0.2`. Fixed: `20.3.27`, `21.2.19`, `22.0.2`. | **Advisory threshold satisfied** by 22.3.2. | No third-party fix indicated; align Angular family. SSR `HttpTransferCache` context. |
+| [GHSA-p297-fm68-3q8c](https://github.com/advisories/GHSA-p297-fm68-3q8c) — `@angular/common` | `<=19.2.25`; 20.x `<20.3.28`; 21.x `<21.2.20`; 22.x `<22.1.1`. Fixed: `20.3.28`, `21.2.20`, `22.1.1`. | **Advisory threshold satisfied** by 22.3.2. | No third-party fix indicated; align Angular family. Applies to SSR/hydration with `withRequestsMadeViaParent`. |
+| [GHSA-jfgx-762w-99vr](https://github.com/advisories/GHSA-jfgx-762w-99vr) — `@angular/common` | `<=19.2.25`; 20.x `<20.3.34`; 21.x `<21.0.3`. Angular 21.0.3+ and Angular 22 ranges are not listed as affected. Fixed on 20 line: `20.3.34`; corrected in 21 line at `21.0.3`; 22: not affected per advisory range. | **Not affected in Angular 22 range**; do not describe it as a 22.x fix that must be met. | No third-party fix indicated; align Angular family. The Phase 6.2 runbook uses this corrected scope. |
+| [GHSA-58w9-8g37-x9v5](https://github.com/advisories/GHSA-58w9-8g37-x9v5) — `@angular/compiler` | `<=19.2.25`; 20.x `<20.3.25`; 21.x `<21.2.17`; 22.x `<22.0.1`. Fixed: `20.3.25`, `21.2.17`, `22.0.1`. | **Advisory threshold satisfied** by 22.3.2. | No non-Angular fix indicated. This app’s exact template patterns affect exploit preconditions, not advisory status. |
+| [GHSA-jj27-h5hq-8x99](https://github.com/advisories/GHSA-jj27-h5hq-8x99) — `@angular/compiler`, `@angular/core` | `<=19.2.25`; 20.x `<20.3.27`; 21.x `<21.2.19`; 22.x `<22.0.1`. Fixed: `20.3.27`, `21.2.19`, `22.0.1`. | **Advisory threshold satisfied** by 22.3.2. | Update compiler and core coherently with the complete Angular set. Review i18n/template migration diagnostics; no separate dependency fix indicated. |
+| [GHSA-hh8m-fm6v-7cvg](https://github.com/advisories/GHSA-hh8m-fm6v-7cvg) — `@angular/compiler`, `@angular/core` | `<=19.2.25`; 20.x `<20.3.28`; 21.x `<21.2.20`; 22.x `<22.1.0`. Fixed: `20.3.28`, `21.2.20`, `22.1.0`. | **Advisory threshold satisfied** by 22.3.2. | Update compiler/core coherently; review host-binding tests/diagnostics. No additional third-party security fix indicated. |
+| [GHSA-rgjc-h3x7-9mwg](https://github.com/advisories/GHSA-rgjc-h3x7-9mwg) — `@angular/core` | `<=19.2.25`; 20.x `<20.3.25`; 21.x `<21.2.17`; 22.x `<22.0.1`. Fixed: `20.3.25`, `21.2.17`, `22.0.1`. | **Advisory threshold satisfied** by 22.3.2. | Update core and aligned Angular family; hydration state/cache context is not present in the inspected app. |
+| [GHSA-ff3f-86qr-9cv3](https://github.com/advisories/GHSA-ff3f-86qr-9cv3) — `@angular/router` | `<=19.2.25`; 20.x `<20.3.32`; 21.x `<21.2.24`; 22.x `<22.2.0`. Fixed: `20.3.32`, `21.2.24`, `22.2.0`. | **Advisory threshold satisfied** by 22.3.2. | Update router with Angular framework; SSR-specific trigger does not remove audit exposure. |
+| [GHSA-62vg-58rm-qff7](https://github.com/advisories/GHSA-62vg-58rm-qff7) — `@angular/router` | `<=19.2.25`; 20.x `<20.3.33`; 21.x `<21.2.25`; 22.x `<22.2.1`. Fixed: `20.3.33`, `21.2.25`, `22.2.1`. | **Advisory threshold satisfied** by 22.3.2. | Update router with Angular framework; SSR-specific trigger does not remove audit exposure. |
+
+## Target-remediation determination
+
+- **Listed advisory thresholds:** the verified Angular framework candidate `22.3.2` is greater than each Angular 22 patch threshold above; the XSRF GHSA lists no Angular 22 vulnerable range. Thus the current package versions appear addressable by the 22.3.2 framework candidate for these 11 GHSAs.
+- **Required framework alignment:** move all direct Angular framework packages in the manifest—including common, compiler, core, forms, platform-browser, platform-browser-dynamic and router—to mutually peer-valid releases. Keep CLI/build/compiler-cli/CDK on their own exact compatible registry releases; the candidate 22.3.0 CLI/build/CDK are not required to share the framework patch number.
+- **Third-party dependencies:** no listed GHSA is fixed by Chart.js, ng2-charts, RxJS, Zone.js, Karma/Jasmine or Playwright. However, the Angular 22 peer graph must still resolve. `ng2-charts@11.0.0` declares Angular >=22; current `8.0.0` declares Angular >=19 and Chart.js 4 compatibility. Choose based on install, build and chart regression evidence; do not force peers.
+- **Audit conclusion:** no claim of remediated vulnerabilities or clean audit can be made yet. Require clean `npm ci`, `npm ls` without invalid peers, and a fresh `npm audit --omit=dev --json` exit code 0 on the final candidate lockfile. Review the complete production dependency tree and any new advisories from the execution-time registry.
+- **No unsafe workarounds:** no `npm audit fix --force`, `--legacy-peer-deps`, suppression, or unverified override. If an Angular 22 graph fails the audit, stop at NO-GO and reassess supported patched package lines/approved alternatives.
+
+## Evidence and caveats
+
+- Advisory IDs are official GitHub Advisory Database pages; the GitHub API data was also queried for affected package/version ranges on 2026-12-06. The linked advisory page is authoritative for exact prerelease bounds, descriptions, severity and remediation.
+- Project audit baseline: `npm audit --omit=dev --json` on 2026-12-06, exit 1; seven vulnerable direct package records, 11 advisories, four high and three moderate record severities.
+- Current baseline and package paths: `package.json`, `package-lock.json`, and `SECURITY-REVIEW.md`. The seven records include findings inherited through Angular package relationships; keep advisory identity distinct from npm’s `via` and `effects` relationships.
+- Re-run audit before implementation and after every major checkpoint because registry state and advisory databases can change.

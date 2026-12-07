@@ -1,0 +1,86 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.npmrc
+!/.npmrc.example
+/.yarnrc.yml
+.envrc
+.netrc
+.pypirc
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+# Common extensionless SSH private-key filenames
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+id_xmss
+id_ecdsa_sk
+id_ed25519_sk
+identity
+ssh_host_*_key
+secrets/
+credentials/
+.aws/
+.azure/
+.ssh/
+.gcloud/
+.config/gcloud/
+.docker/config.json
+/credentials.json
+/auth.json
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache/
+/.junie/
+.sass-cache/
+/connect.lock
+/coverage
+/test-results
+/playwright-report
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db

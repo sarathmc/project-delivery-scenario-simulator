@@ -1,0 +1,14 @@
+<section class="panel note-panel" aria-labelledby="explanation-title">
+  <div class="note-title"><span class="note-mark">✦</span><h2 id="explanation-title">What changed</h2></div>
+  <ul>
+    <li>Your scope assumption adds <strong>{{ forecast.adjustedWorkload - inputs.remainingWorkload | number:'1.0-1' }} story points</strong> to the remaining {{ inputs.remainingWorkload }} points.</li>
+    <li>The model needs <strong>{{ forecast.estimatedSprints }} sprints</strong> at {{ forecast.effectiveSprintCapacity }} total-team points per sprint.</li>
+    @if (delayDays > 0) {
+      <li>The revised plan completes <strong>{{ delayDays }} calendar days later</strong> than the baseline.</li>
+    } @else if (delayDays < 0) {
+      <li>The revised plan completes <strong>{{ -delayDays }} calendar days earlier</strong> than the baseline.</li>
+    } @else {
+      <li>The revised plan has the <strong>same completion date</strong> as the baseline.</li>
+    }
+  </ul>
+</section>

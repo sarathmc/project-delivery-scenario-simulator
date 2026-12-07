@@ -1,0 +1,48 @@
+<section class="panel scenario-panel" aria-labelledby="scenario-panel-title">
+  <div class="panel-heading">
+    <div><p class="eyebrow">Local workspace</p><h2 id="scenario-panel-title">Saved scenarios</h2></div>
+    <button class="outline-button" type="button" (click)="exportJson.emit()">Export current JSON</button>
+  </div>
+  @if (storageError) {
+    <p class="storage-alert" role="alert">{{ storageError }} Use export to keep a copy of your current plan.</p>
+  }
+  <form class="save-form" (submit)="$event.preventDefault(); save()">
+    <label class="visually-hidden" for="scenario-name">New scenario name</label>
+    <input id="scenario-name" type="text" maxlength="60" placeholder="Name this scenario" [value]="newScenarioName" (input)="updateNewName($event)" />
+    <button class="primary-button" type="submit" [disabled]="!newScenarioName.trim()">Save current plan</button>
+  </form>
+
+  @if (scenarios.length === 0) {
+    <p class="empty-state">No saved plans yet. Save a scenario to compare delivery outcomes.</p>
+  } @else {
+    <ul class="scenario-list">
+      @for (scenario of scenarios; track scenario.id) {
+        <li class="scenario-item">
+          <label class="scenario-select"><input type="checkbox" [checked]="selectedIds.includes(scenario.id)" [disabled]="!selectedIds.includes(scenario.id) && selectedIds.length >= 4" (change)="updateSelection(scenario.id, $event)" /><span>{{ scenario.name }}</span></label>
+          <span class="scenario-date">Saved {{ scenario.updatedAt | date:'mediumDate':'UTC' }}</span>
+          <button class="subtle-button" type="button" (click)="applyScenario.emit(scenario.id)">Load</button>
+          <details class="rename-menu">
+            <summary aria-label="Rename scenario">···</summary>
+            <div class="rename-form"><label class="visually-hidden" [for]="'rename-' + scenario.id">Rename {{ scenario.name }}</label><input [id]="'rename-' + scenario.id" type="text" maxlength="60" [value]="scenario.name" (input)="updateName(scenario.id, $event)" /><button type="button" (click)="rename(scenario.id, scenario.name)">Rename</button><button class="delete-button" type="button" (click)="deleteScenario.emit(scenario.id)">Delete</button></div>
+          </details>
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="comparison-heading"><div><p class="eyebrow">Up to four plans</p><h3>Delivery comparison</h3></div><button class="outline-button" type="button" [disabled]="rows.length === 0" (click)="exportCsv.emit()">Export CSV</button></div>
+  @if (rows.length === 0) {
+    <p class="empty-state empty-state--compare">Select saved plans above to compare their projected outcomes.</p>
+  } @else {
+    <div class="table-scroll" role="region" aria-label="Selected scenario comparison" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Completion</th><th scope="col">Workload</th><th scope="col">Sprints</th><th scope="col">Delay</th><th scope="col">Utilization</th></tr></thead>
+        <tbody>
+          @for (row of rows; track row.id) {
+            <tr><th scope="row">{{ row.name }}</th><td>{{ row.estimatedCompletionDate | date:'mediumDate':'UTC' }}</td><td>{{ row.adjustedWorkload | number:'1.0-1' }} pts</td><td>{{ row.estimatedSprints }}</td><td>{{ row.projectedDelayCalendarDays }} days</td><td>{{ row.capacityUtilizationPercent | number:'1.0-1' }}%</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

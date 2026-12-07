@@ -1,0 +1,51 @@
+<section class="panel controls-panel" aria-labelledby="controls-title">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">Scenario inputs</p>
+      <h2 id="controls-title">Adjust your plan</h2>
+    </div>
+    <button class="text-button" type="button" (click)="reset.emit()">Reset defaults</button>
+  </div>
+
+  <div class="control-list">
+    <label class="range-control">
+      <span class="control-heading"><span>Team size</span><strong>{{ inputs.teamSize }} people</strong></span>
+      <input type="range" min="1" max="30" step="1" [value]="inputs.teamSize" aria-label="Team size" (input)="updateNumber('teamSize', $event)" />
+      <span class="range-ends"><span>1</span><span>30</span></span>
+    </label>
+    <label class="range-control">
+      <span class="control-heading"><span>Sprint velocity</span><strong>{{ inputs.sprintVelocity }} points</strong></span>
+      <input type="range" min="5" max="200" step="1" [value]="inputs.sprintVelocity" aria-label="Sprint velocity in story points" (input)="updateNumber('sprintVelocity', $event)" />
+      <span class="range-ends"><span>5 points</span><span>200 points</span></span>
+    </label>
+    <label class="range-control">
+      <span class="control-heading"><span>Remaining workload</span><strong>{{ inputs.remainingWorkload }} points</strong></span>
+      <input type="range" min="10" max="1000" step="5" [value]="inputs.remainingWorkload" aria-label="Remaining workload in story points" (input)="updateNumber('remainingWorkload', $event)" />
+      <span class="range-ends"><span>10 points</span><span>1,000 points</span></span>
+    </label>
+    <label class="range-control">
+      <span class="control-heading"><span>Scope increase</span><strong>{{ inputs.scopeIncreaseFraction * 100 }}%</strong></span>
+      <input type="range" min="0" max="100" step="1" [value]="inputs.scopeIncreaseFraction * 100" aria-label="Scope increase percentage" (input)="updateScope($event)" />
+      <span class="range-ends"><span>0%</span><span>100%</span></span>
+    </label>
+    <label class="range-control">
+      <span class="control-heading"><span>Blocker delay</span><strong>{{ inputs.blockerDays }} days</strong></span>
+      <input type="range" min="0" max="30" step="1" [value]="inputs.blockerDays" aria-label="Blocker delay in calendar days" (input)="updateNumber('blockerDays', $event)" />
+      <span class="range-ends"><span>0 days</span><span>30 days</span></span>
+    </label>
+    <label class="select-control" for="sprint-duration">
+      <span class="control-heading"><span>Sprint duration</span></span>
+      <select id="sprint-duration" [value]="inputs.sprintDurationWeeks" (change)="updateSprintDuration($event)">
+        <option value="1">1 week</option><option value="2">2 weeks</option><option value="3">3 weeks</option>
+      </select>
+    </label>
+    <label class="select-control" for="start-date">
+      <span class="control-heading"><span>Plan start date</span></span>
+      <input id="start-date" type="date" [value]="inputs.startDate" (change)="updateStartDate($event)" />
+    </label>
+    <label class="toggle-control">
+      <span><strong>Model overtime</strong><small>Assume 10% theoretical capacity uplift</small></span>
+      <input type="checkbox" [checked]="inputs.overtimeEnabled" (change)="updateOvertime($event)" aria-label="Enable overtime capacity assumption" />
+    </label>
+  </div>
+</section>

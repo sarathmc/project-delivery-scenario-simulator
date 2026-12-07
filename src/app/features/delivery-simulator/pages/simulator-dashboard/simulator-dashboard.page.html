@@ -1,0 +1,59 @@
+<main class="dashboard-shell">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Project Delivery Simulator home"><span class="brand-mark">P</span><span>Delivery<span class="brand-light">/scenario</span></span></a>
+    <span class="browser-badge"><span class="status-dot"></span> Private · saved in this browser</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-kicker">PROJECT PLANNING WORKSPACE</p>
+      <h1>See the impact before<br /><span>the plan changes.</span></h1>
+      <p class="hero-description">Explore how scope, capacity, and blockers shift your delivery outlook—in real time.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-ring art-ring--outer"></div><div class="art-ring art-ring--inner"></div><div class="art-core">↗</div><span class="art-label art-label--top">PLAN</span><span class="art-label art-label--bottom">DELIVER</span></div>
+  </section>
+
+  <app-kpi-summary
+    [forecast]="scenario.forecast()"
+    [baseline]="scenario.baselineForecast"
+    [projectedDelayDays]="scenario.projectedDelayCalendarDays()"
+  />
+
+  <div class="workspace-grid">
+    <aside class="controls-column">
+      <app-scenario-controls
+        [inputs]="scenario.inputs()"
+        (inputsChange)="scenario.updateInputs($event)"
+        (reset)="scenario.reset()"
+      />
+      <app-explanation-panel
+        [inputs]="scenario.inputs()"
+        [forecast]="scenario.forecast()"
+        [delayDays]="scenario.projectedDelayCalendarDays()"
+      />
+      <app-assumptions-panel />
+    </aside>
+    <section class="results-column" aria-label="Scenario results">
+      <div class="results-heading"><div><p class="eyebrow">Live forecast</p><h2>Delivery outlook</h2></div><span class="live-indicator"><span></span> Updating live</span></div>
+      <app-forecast-visualizations
+        [inputs]="scenario.inputs()"
+        [forecast]="scenario.forecast()"
+        [baseline]="scenario.baselineForecast"
+      />
+    </section>
+  </div>
+  <app-scenario-comparison
+    [scenarios]="scenario.scenarios()"
+    [selectedIds]="scenario.selectedIds()"
+    [rows]="scenario.comparisonRows()"
+    [storageError]="scenario.storageError()"
+    (saveScenario)="scenario.saveScenario($event)"
+    (renameScenario)="scenario.renameScenario($event.id, $event.name)"
+    (deleteScenario)="scenario.deleteScenario($event)"
+    (selectScenario)="scenario.selectScenario($event.id, $event.selected)"
+    (applyScenario)="scenario.applyScenario($event)"
+    (exportJson)="scenario.exportCurrentScenario()"
+    (exportCsv)="scenario.exportComparison()"
+  />
+  <footer class="page-footer"><span>Project Delivery Scenario Simulator</span><span>Planning support, not a delivery guarantee.</span></footer>
+</main>

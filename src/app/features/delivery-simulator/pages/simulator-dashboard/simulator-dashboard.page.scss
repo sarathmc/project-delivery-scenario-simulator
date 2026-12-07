@@ -1,0 +1,33 @@
+.dashboard-shell { width: min(1440px, 100%); margin: 0 auto; padding: 0 2.4rem 2rem; }
+.topbar { height: 4.6rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(220, 228, 237, .8); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--color-ink); font-size: .92rem; font-weight: 780; letter-spacing: -.03em; text-decoration: none; }
+.brand-mark { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .65rem; background: var(--color-accent); color: #fff; font-size: .88rem; }
+.brand-light { color: #8091a6; font-weight: 500; }
+.browser-badge { display: inline-flex; align-items: center; gap: .45rem; color: #63758a; font-size: .72rem; }
+.status-dot, .live-indicator span { width: .45rem; height: .45rem; border-radius: 50%; background: #42aa78; box-shadow: 0 0 0 3px #e3f5ec; }
+.hero { position: relative; display: flex; justify-content: space-between; align-items: center; min-height: 225px; padding: 2rem 2.7rem; margin: 1.45rem 0 1.1rem; overflow: hidden; border-radius: 1.25rem; background: linear-gradient(112deg, #102740 0%, #173754 57%, #225276 100%); color: white; }
+.hero-copy { position: relative; z-index: 1; max-width: 610px; }
+.hero-kicker { margin: 0 0 .7rem; color: #9dc8f6; font-size: .65rem; font-weight: 750; letter-spacing: .15em; }
+h1 { margin: 0; font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.055em; }
+h1 span { color: #8fc1f6; }
+.hero-description { max-width: 480px; margin: .85rem 0 0; color: #c4d2df; font-size: .9rem; line-height: 1.55; }
+.hero-art { position: absolute; right: 7%; top: -2.7rem; width: 16rem; height: 16rem; display: grid; place-items: center; opacity: .8; }
+.art-ring { position: absolute; border: 1px solid rgba(148, 193, 231, .28); border-radius: 50%; }
+.art-ring--outer { width: 15rem; height: 15rem; }
+.art-ring--inner { width: 10.5rem; height: 10.5rem; border-style: dashed; }
+.art-core { display: grid; width: 5rem; height: 5rem; place-items: center; border-radius: 1.4rem; background: linear-gradient(145deg, #5c99d4, #3075b9); box-shadow: 0 16px 38px rgba(0,0,0,.24); font-size: 2.3rem; }
+.art-label { position: absolute; color: #b6d2eb; font-size: .55rem; font-weight: 750; letter-spacing: .18em; }
+.art-label--top { top: 3.2rem; }
+.art-label--bottom { bottom: 3.1rem; }
+.workspace-grid { display: grid; grid-template-columns: minmax(270px, 315px) minmax(0, 1fr); align-items: start; gap: 1.1rem; margin-top: 1.1rem; }
+.controls-column { display: grid; gap: .9rem; }
+.results-column { min-width: 0; }
+.results-heading { display: flex; align-items: center; justify-content: space-between; margin: .1rem 0 .8rem; }
+.eyebrow { margin: 0 0 .2rem; color: var(--color-muted); font-size: .66rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.results-heading h2 { margin: 0; color: var(--color-ink); font-size: 1.1rem; letter-spacing: -.03em; }
+.live-indicator { display: inline-flex; align-items: center; gap: .45rem; color: #72859a; font-size: .7rem; }
+.live-indicator span { width: .38rem; height: .38rem; box-shadow: none; }
+.page-footer { display: flex; justify-content: space-between; margin-top: 1.4rem; padding: .8rem .1rem 0; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .67rem; }
+@media (max-width: 1020px) { .dashboard-shell { padding-inline: 1.4rem; } .workspace-grid { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); } .hero-art { right: 2%; opacity: .5; } }
+@media (max-width: 760px) { .dashboard-shell { padding-inline: 1rem; } .hero { min-height: 205px; padding: 1.7rem; } .hero-art { right: -5rem; opacity: .28; } .workspace-grid { grid-template-columns: 1fr; } .controls-column { order: 2; } .results-column { order: 1; } .browser-badge { font-size: .62rem; } }
+@media (max-width: 420px) { .topbar { height: 3.8rem; } .brand { font-size: .82rem; } .browser-badge { max-width: 8.5rem; line-height: 1.3; } .hero { min-height: 210px; padding: 1.35rem; } .hero-description { max-width: 290px; font-size: .82rem; } .page-footer { gap: .5rem; flex-direction: column; } }

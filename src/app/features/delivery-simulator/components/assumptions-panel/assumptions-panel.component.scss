@@ -1,0 +1,9 @@
+.assumptions-panel { padding: 1.15rem 1.25rem; }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary strong { display: block; color: var(--color-ink); font-size: .88rem; }
+.eyebrow { display: block; margin-bottom: .25rem; color: var(--color-muted); font-size: .63rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.disclosure { color: var(--color-accent); font-size: 1.2rem; }
+.assumptions-panel[open] .disclosure { transform: rotate(45deg); }
+.assumption-content { display: grid; gap: .45rem; margin-top: .9rem; color: var(--color-muted); font-size: .76rem; line-height: 1.5; }
+.assumption-content p { margin: 0; }
