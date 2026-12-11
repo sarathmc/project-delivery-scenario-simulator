@@ -157,6 +157,23 @@ test('keeps content usable at mobile, tablet, and desktop sizes and honors reduc
     expect(dimensions.scrollWidth, JSON.stringify(dimensions.overflowElements)).toBeLessThanOrEqual(dimensions.viewportWidth);
     expect(dimensions.overlappingGroups).toBe(0);
     expect(dimensions.unusableControls).toBe(0);
+
+    const spacing = await page.evaluate(() => {
+      const visualGrid = document.querySelector('.visual-grid') as HTMLElement;
+      const controlsColumn = document.querySelector('.controls-column') as HTMLElement;
+      const scenarioPanel = document.querySelector('app-scenario-comparison') as HTMLElement;
+      const selects = Array.from(document.querySelectorAll('select'));
+      return {
+        visualGridGap: parseFloat(getComputedStyle(visualGrid).gap),
+        controlsGap: parseFloat(getComputedStyle(controlsColumn).gap),
+        scenarioMargin: parseFloat(getComputedStyle(scenarioPanel).marginTop),
+        selectPaddingRight: Math.min(...selects.map((select) => parseFloat(getComputedStyle(select).paddingRight))),
+      };
+    });
+    expect(spacing.visualGridGap).toBeGreaterThanOrEqual(20);
+    expect(spacing.controlsGap).toBeGreaterThanOrEqual(20);
+    expect(spacing.scenarioMargin).toBeGreaterThanOrEqual(20);
+    expect(spacing.selectPaddingRight).toBeGreaterThanOrEqual(48);
   }
 
   await page.keyboard.press('Tab');

@@ -11,6 +11,14 @@ h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.025em; }
 input[type='range'] { width: 100%; accent-color: var(--color-accent); cursor: pointer; }
 .select-control { display: grid; gap: .5rem; }
 select, input[type='date'] { width: 100%; border: 1px solid var(--color-border); border-radius: .65rem; background: #fff; padding: .65rem .75rem; color: var(--color-ink); font: inherit; font-size: .86rem; }
+select {
+  appearance: none;
+  padding-inline-end: 3rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%), linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
+  background-position: calc(100% - 1.35rem) 50%, calc(100% - 1.05rem) 50%;
+  background-repeat: no-repeat;
+  background-size: .3rem .3rem, .3rem .3rem;
+}
 .toggle-control { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--color-border); padding-top: 1rem; cursor: pointer; }
 .toggle-control strong, .toggle-control small { display: block; }
 .toggle-control strong { font-size: .86rem; }
