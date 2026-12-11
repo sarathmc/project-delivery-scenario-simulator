@@ -9,9 +9,10 @@ The domain contracts are defined in `src/app/features/delivery-simulator/domain/
 - `DeliveryForecast`: adjusted workload, effective sprint capacity, estimated sprint count, calendar duration, completion date, capacity utilization, and modeled delivery buffer.
 - `ScenarioComparisonRow`: scenario identity/name plus completion date, workload, sprint count, delay, and utilization for comparison/export.
 - `ValidationIssue`: input field and readable validation message.
+- `ScenarioPreset`: stable preset ID/name/description plus a complete validated `ScenarioInputs` snapshot.
 
 ## Ownership and boundaries
 
-Inputs are persisted; derived forecasts are computed and not duplicated in storage. The signal store keeps the initial default plan as the comparison baseline and exposes derived forecast and delay state. The repository validates current inputs and saved snapshots during restore. Date strings remain ISO date-only values at persistence boundaries; calculators use UTC date-only arithmetic to avoid timezone drift.
+Inputs are persisted; derived forecasts are computed and not duplicated in storage. The signal store keeps the initial default plan as the comparison baseline and exposes derived forecast and delay state. Presets apply input snapshots through the store without replacing saved named scenarios. The repository validates current inputs and saved snapshots, including representable completion dates, during restore. Date strings remain ISO date-only values at persistence boundaries; calculations and display formatting use UTC date-only conversion to avoid timezone drift.
 
 Velocity represents the team’s total sprint throughput, so team size is a planning descriptor and does not multiply velocity. User-facing decimal rounding is applied by Angular display pipes; calculations retain fractional precision.

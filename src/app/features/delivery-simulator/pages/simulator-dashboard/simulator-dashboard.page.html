@@ -1,4 +1,9 @@
 <main class="dashboard-shell">
+  <p class="screen-reader-status" role="status" aria-live="polite" aria-atomic="true">
+    @for (announcement of [scenario.announcement()]; track announcement.id) {
+      <span [attr.data-announcement-id]="announcement.id">{{ announcement.message }}</span>
+    }
+  </p>
   <header class="topbar">
     <a class="brand" href="/" aria-label="Project Delivery Simulator home"><span class="brand-mark">P</span><span>Delivery<span class="brand-light">/scenario</span></span></a>
     <span class="browser-badge"><span class="status-dot"></span> Private · saved in this browser</span>
@@ -23,7 +28,10 @@
     <aside class="controls-column">
       <app-scenario-controls
         [inputs]="scenario.inputs()"
+        [issues]="scenario.inputIssues()"
+        [selectedPresetId]="scenario.selectedPresetId()"
         (inputsChange)="scenario.updateInputs($event)"
+        (presetChange)="scenario.applyPreset($event)"
         (reset)="scenario.reset()"
       />
       <app-explanation-panel
@@ -36,6 +44,7 @@
     <section class="results-column" aria-label="Scenario results">
       <div class="results-heading"><div><p class="eyebrow">Live forecast</p><h2>Delivery outlook</h2></div><span class="live-indicator"><span></span> Updating live</span></div>
       <app-forecast-visualizations
+        appChartDataDisclosureLabels
         [inputs]="scenario.inputs()"
         [forecast]="scenario.forecast()"
         [baseline]="scenario.baselineForecast"

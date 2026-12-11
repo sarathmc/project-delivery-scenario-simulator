@@ -55,3 +55,20 @@ export const DEFAULT_SCENARIO_INPUTS: ScenarioInputs = {
 };
 
 export const OVERTIME_MULTIPLIER = 1.1;
+
+export type ScenarioPresetId = 'original-plan' | 'increased-scope' | 'reduced-team' | 'additional-blockers' | 'overtime-enabled';
+
+export interface ScenarioPreset {
+  readonly id: ScenarioPresetId;
+  readonly name: string;
+  readonly description: string;
+  readonly inputs: ScenarioInputs;
+}
+
+export const SCENARIO_PRESETS: readonly ScenarioPreset[] = [
+  { id: 'original-plan', name: 'Original Plan', description: 'The documented baseline plan.', inputs: { ...DEFAULT_SCENARIO_INPUTS } },
+  { id: 'increased-scope', name: 'Increased Scope', description: 'Raises scope to 50% while retaining baseline capacity.', inputs: { ...DEFAULT_SCENARIO_INPUTS, scopeIncreaseFraction: 0.5 } },
+  { id: 'reduced-team', name: 'Reduced Team', description: 'Models three people while retaining the documented 40-point total-team velocity.', inputs: { ...DEFAULT_SCENARIO_INPUTS, teamSize: 3 } },
+  { id: 'additional-blockers', name: 'Additional Blockers', description: 'Adds 10 calendar days of aggregate blocker delay.', inputs: { ...DEFAULT_SCENARIO_INPUTS, blockerDays: 10 } },
+  { id: 'overtime-enabled', name: 'Overtime Enabled', description: 'Applies the documented 10% theoretical capacity uplift.', inputs: { ...DEFAULT_SCENARIO_INPUTS, overtimeEnabled: true } },
+];

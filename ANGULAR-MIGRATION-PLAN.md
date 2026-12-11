@@ -94,7 +94,7 @@ Each stage is a separately reviewed branch/commit checkpoint; do not combine maj
 
 ### Stage 0 — Approved baseline capture
 
-Before changing dependencies, obtain separate approval for implementation and verify the actual repository root and a clean committed tree. The attempted read-only Git inspection from the supplied project root on 2026-12-06 (`git status --short --branch`, `git branch --show-current`, `git rev-parse HEAD`, `git log -1 --oneline`) failed because the directory was reported as not a Git repository. Consequently, clean-tree status, current branch, latest commit, and baseline commit are **unverified blockers**; do not initialize Git, infer a commit, or proceed to branch/baseline operations until the correct checkout/context is available.
+Before changing dependencies, obtain separate approval for implementation and verify the actual repository root and a clean committed tree. **Historical finding:** read-only Git inspection from the supplied project root on 2026-12-06 (`git status --short --branch`, `git branch --show-current`, `git rev-parse HEAD`, `git log -1 --oneline`) failed because the directory was reported as not a Git repository. That blocker was later resolved: on 2026-12-08, the repository root was verified as the current project root, branch `main`, at baseline commit `a085818b20b673b592ce2088a391d26d874aca37`, matching `origin/main`. The current CI implementation and reports are uncommitted changes, so the working tree is not a clean migration baseline. Recheck the root, branch, HEAD, synchronization, and clean-tree state at migration execution time; do not treat this recorded baseline as current migration approval.
 
 Once the correct checkout is confirmed and before any edit, run and retain:
 

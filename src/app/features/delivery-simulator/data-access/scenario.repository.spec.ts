@@ -38,4 +38,25 @@ describe('ScenarioRepository', () => {
     localStorage.setItem('delivery-simulator.saved-scenarios', JSON.stringify([scenario, { id: 'bad' }]));
     expect(repository.loadScenarios()).toEqual([scenario]);
   });
+
+  it('rejects completion-overflow inputs on save and restore for current and named scenarios', () => {
+    const overflow = { ...DEFAULT_SCENARIO_INPUTS, startDate: '9999-12-31' };
+    const snapshot: ScenarioSnapshot = {
+      id: 'overflow',
+      name: 'Unsupported completion',
+      inputs: overflow,
+      createdAt: '2026-12-10T00:00:00.000Z',
+      updatedAt: '2026-12-10T00:00:00.000Z',
+    };
+
+    expect(repository.saveCurrent(overflow)).toBeFalse();
+    expect(localStorage.getItem('delivery-simulator.current-scenario')).toBeNull();
+    localStorage.setItem('delivery-simulator.current-scenario', JSON.stringify(overflow));
+    expect(repository.loadCurrent()).toBeNull();
+    expect(repository.restoreWarning).toContain('supported forecast date range');
+
+    expect(repository.saveScenarios([snapshot])).toBeFalse();
+    localStorage.setItem('delivery-simulator.saved-scenarios', JSON.stringify([snapshot]));
+    expect(repository.loadScenarios()).toEqual([]);
+  });
 });

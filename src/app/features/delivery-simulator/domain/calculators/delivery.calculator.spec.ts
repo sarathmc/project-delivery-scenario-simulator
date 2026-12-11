@@ -44,4 +44,16 @@ describe('calculateDeliveryForecast', () => {
   it('rejects completion dates outside the supported four-digit ISO year range', () => {
     expect(() => calculateDeliveryForecast({ ...scenario, startDate: '9999-12-31' })).toThrowError(RangeError);
   });
+
+  it('preserves the existing scope, reduced-team, and blocker scenario semantics', () => {
+    const increasedScope = calculateDeliveryForecast({ ...scenario, scopeIncreaseFraction: 0.5 });
+    const reducedTeam = calculateDeliveryForecast({ ...scenario, teamSize: 3 });
+    const additionalBlockers = calculateDeliveryForecast({ ...scenario, blockerDays: 10 });
+
+    expect(increasedScope.adjustedWorkload).toBe(360);
+    expect(increasedScope.estimatedSprints).toBe(9);
+    expect(reducedTeam.effectiveSprintCapacity).toBe(40);
+    expect(additionalBlockers.deliveryDurationCalendarDays).toBe(scenario.sprintDurationWeeks * 7 * 7 + 10);
+    expect(additionalBlockers.deliveryDurationCalendarDays - calculateDeliveryForecast(scenario).deliveryDurationCalendarDays).toBe(8);
+  });
 });

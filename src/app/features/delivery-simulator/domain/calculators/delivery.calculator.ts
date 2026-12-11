@@ -9,7 +9,7 @@ export function addCalendarDays(dateOnly: string, days: number): string {
   date.setUTCDate(date.getUTCDate() + days);
   const result = date.toISOString().slice(0, 10);
   if (!isValidDateOnly(result)) {
-    throw new RangeError('Calculated date is outside the supported four-digit ISO year range.');
+    throw new CompletionDateOutOfRangeError();
   }
   return result;
 }
@@ -18,6 +18,13 @@ export function differenceInCalendarDays(dateOnly: string, baselineDateOnly: str
   const date = new Date(`${dateOnly}T00:00:00.000Z`).getTime();
   const baseline = new Date(`${baselineDateOnly}T00:00:00.000Z`).getTime();
   return Math.round((date - baseline) / 86_400_000);
+}
+
+export class CompletionDateOutOfRangeError extends RangeError {
+  constructor() {
+    super('Calculated date is outside the supported four-digit ISO year range.');
+    this.name = 'CompletionDateOutOfRangeError';
+  }
 }
 
 export function calculateDeliveryForecast(inputs: ScenarioInputs): DeliveryForecast {

@@ -2,7 +2,7 @@
 
 **Assessment date:** 2026-12-08  
 **Status:** **TECHNICAL REVIEW COMPLETE — OWNER DECISIONS PENDING**  
-**Project root:** `E:\Projects\project-delivery-scenario-simulator`
+**Project root:** this repository's root directory
 
 ## Verified state
 
@@ -95,7 +95,7 @@ Classification totals: **CONFIRMED SECRET 0; CONFIRMED NON-SECRET 0; GENERATED C
 Only after the candidate set is reviewed and the owner separately approves staging, stage explicit project paths (not `git add .` or `git add -A`); this template intentionally omits `.junie/`, dependencies, generated output, and test artifacts. This triage report is not staging or commit approval:
 
 ```powershell
-Set-Location 'E:\Projects\project-delivery-scenario-simulator'
+Set-Location '<project root>'
 git status --short --untracked-files=all
 git add -- .editorconfig .github .gitignore .nvmrc .vscode `
   ANGULAR-DEPENDENCY-COMPATIBILITY.md ANGULAR-MIGRATION-PLAN.md ANGULAR-MIGRATION-REVIEW.md `

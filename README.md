@@ -6,10 +6,12 @@ A browser-only planning tool for exploring how scope, team capacity, sprint leng
 
 - Scenario inputs with reset-to-default behavior and immediate KPI updates.
 - Baseline/revised completion, workload, sprint, buffer, and capacity-utilization metrics.
-- Accessible Chart.js visualizations with adjacent textual summaries.
+- Chart.js visualizations with adjacent textual summaries and expandable data tables.
 - Locally saved named scenarios with load, rename, delete, side-by-side comparison, and CSV export.
 - JSON export of the current scenario and local restoration of the most recently edited inputs.
 - Recoverable warnings when browser storage is unavailable or stored data is malformed.
+- Five built-in scenario presets for the documented baseline, increased scope, a smaller team at unchanged total-team velocity, added blockers, and overtime assumptions.
+- A Custom Plan option that clears the active preset indicator without resetting or changing the current inputs.
 
 Estimates are deterministic planning-model results, not delivery guarantees. Read [CALCULATION-ASSUMPTIONS.md](CALCULATION-ASSUMPTIONS.md) before relying on forecast interpretation.
 

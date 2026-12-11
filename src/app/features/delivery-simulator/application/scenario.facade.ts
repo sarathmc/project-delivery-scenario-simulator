@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { ScenarioInputs } from '../domain/models/scenario.model';
+import { ScenarioInputs, ScenarioPresetId } from '../domain/models/scenario.model';
 import { ScenarioStore } from './scenario.store';
 
 @Injectable()
@@ -13,11 +13,12 @@ export class ScenarioFacade {
   readonly selectedIds = this.store.selectedIds;
   readonly comparisonRows = this.store.comparisonRows;
   readonly storageError = this.store.storageError;
+  readonly inputIssues = this.store.inputIssues;
+  readonly announcement = this.store.announcement;
+  readonly statusMessage = this.store.statusMessage;
+  readonly selectedPresetId = this.store.selectedPresetId;
 
-  updateInputs(patch: Partial<ScenarioInputs>): void {
-    this.store.updateInputs(patch);
-  }
-
+  updateInputs(patch: Partial<ScenarioInputs>): boolean { return this.store.updateInputs(patch); }
   reset(): void {
     this.store.reset();
   }
@@ -29,4 +30,5 @@ export class ScenarioFacade {
   applyScenario(id: string): void { this.store.applyScenario(id); }
   exportCurrentScenario(): void { this.store.exportCurrentScenario(); }
   exportComparison(): void { this.store.exportComparison(); }
+  applyPreset(id: ScenarioPresetId | null): boolean { return this.store.applyPreset(id); }
 }

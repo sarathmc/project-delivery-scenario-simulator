@@ -20,6 +20,11 @@ import {
 import { DecimalPipe } from '@angular/common';
 import { DeliveryForecast, ScenarioInputs } from '../../domain/models/scenario.model';
 
+interface ChartTableRow {
+  readonly label: string;
+  readonly value: number;
+}
+
 Chart.register(
   ArcElement,
   BarController,
@@ -47,46 +52,73 @@ export class ForecastVisualizationsComponent {
   readonly forecast = input.required<DeliveryForecast>();
   readonly baseline = input.required<DeliveryForecast>();
 
+  readonly deliveryRows = computed<ChartTableRow[]>(() => [
+    { label: 'Baseline', value: this.baseline().deliveryDurationCalendarDays },
+    { label: 'Revised', value: this.forecast().deliveryDurationCalendarDays },
+  ]);
+
   readonly deliveryData = computed<ChartData<'bar'>>(() => ({
-    labels: ['Baseline', 'Revised'],
+    labels: this.deliveryRows().map(({ label }) => label),
     datasets: [{
       label: 'Calendar days from plan start',
-      data: [this.baseline().deliveryDurationCalendarDays, this.forecast().deliveryDurationCalendarDays],
-      backgroundColor: ['#9bb2cb', '#3c7fce'],
+      data: this.deliveryRows().map(({ value }) => value),
+      backgroundColor: ['#596f86', '#3c7fce'],
+      borderColor: '#ffffff',
+      borderWidth: 1,
       borderRadius: 7,
     }],
   }));
+
+  readonly workloadRows = computed<ChartTableRow[]>(() => [
+    { label: 'Remaining work', value: this.inputs().remainingWorkload },
+    { label: 'Added scope', value: this.forecast().adjustedWorkload - this.inputs().remainingWorkload },
+    { label: 'Adjusted total', value: this.forecast().adjustedWorkload },
+  ]);
 
   readonly workloadData = computed<ChartData<'bar'>>(() => ({
-    labels: ['Remaining work', 'Added scope', 'Adjusted total'],
+    labels: this.workloadRows().map(({ label }) => label),
     datasets: [{
       label: 'Story points',
-      data: [
-        this.inputs().remainingWorkload,
-        this.forecast().adjustedWorkload - this.inputs().remainingWorkload,
-        this.forecast().adjustedWorkload,
-      ],
-      backgroundColor: ['#9bb2cb', '#e7a74f', '#3c7fce'],
+      data: this.workloadRows().map(({ value }) => value),
+      backgroundColor: ['#596f86', '#b45309', '#3c7fce'],
+      borderColor: '#ffffff',
+      borderWidth: 1,
       borderRadius: 7,
     }],
   }));
 
-  readonly timelineData = computed<ChartData<'line'>>(() => {
+  readonly timelineRows = computed<ChartTableRow[]>(() => {
     const forecast = this.forecast();
-    const labels = Array.from({ length: forecast.estimatedSprints + 1 }, (_, sprint) => sprint === 0 ? 'Start' : `Sprint ${sprint}`);
-    const remaining = labels.map((_, sprint) => Math.max(0, forecast.adjustedWorkload - sprint * forecast.effectiveSprintCapacity));
-    return {
-      labels,
-      datasets: [{ label: 'Remaining story points', data: remaining, borderColor: '#3c7fce', backgroundColor: '#dcecff', fill: true, tension: .25 }],
-    };
+    return Array.from({ length: forecast.estimatedSprints + 1 }, (_, sprint) => ({
+      label: sprint === 0 ? 'Start' : `Sprint ${sprint}`,
+      value: Math.max(0, forecast.adjustedWorkload - sprint * forecast.effectiveSprintCapacity),
+    }));
   });
 
-  readonly capacityData = computed<ChartData<'doughnut'>>(() => ({
-    labels: ['Utilized capacity', 'Modeled buffer'],
+  readonly timelineData = computed<ChartData<'line'>>(() => ({
+    labels: this.timelineRows().map(({ label }) => label),
     datasets: [{
-      data: [this.forecast().capacityUtilizationPercent, 100 - this.forecast().capacityUtilizationPercent],
-      backgroundColor: ['#3c7fce', '#e7edf4'],
-      borderWidth: 0,
+      label: 'Remaining story points',
+      data: this.timelineRows().map(({ value }) => value),
+      borderColor: '#3c7fce',
+      backgroundColor: '#dcecff',
+      fill: true,
+      tension: .25,
+    }],
+  }));
+
+  readonly capacityRows = computed<ChartTableRow[]>(() => [
+    { label: 'Utilized capacity', value: this.forecast().capacityUtilizationPercent },
+    { label: 'Modeled buffer', value: 100 - this.forecast().capacityUtilizationPercent },
+  ]);
+
+  readonly capacityData = computed<ChartData<'doughnut'>>(() => ({
+    labels: this.capacityRows().map(({ label }) => label),
+    datasets: [{
+      data: this.capacityRows().map(({ value }) => value),
+      backgroundColor: ['#3c7fce', '#526b84'],
+      borderColor: '#ffffff',
+      borderWidth: 2,
     }],
   }));
 
@@ -100,7 +132,10 @@ export class ForecastVisualizationsComponent {
     responsive: true,
     maintainAspectRatio: false,
     plugins: { legend: { display: false } },
-    scales: { y: { beginAtZero: true, grid: { color: '#edf1f5' } }, x: { grid: { display: false } } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#edf1f5' } },
+      x: { grid: { display: false }, ticks: { autoSkip: true, maxTicksLimit: 5, maxRotation: 0 } },
+    },
   };
   readonly doughnutOptions: ChartOptions<'doughnut'> = {
     responsive: true,

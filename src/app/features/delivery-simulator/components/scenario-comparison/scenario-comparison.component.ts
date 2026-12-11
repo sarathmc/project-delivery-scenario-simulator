@@ -1,15 +1,20 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { afterNextRender, Component, ElementRef, EventEmitter, inject, Injector, Input, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { DateOnlyPipe } from '../date-only.pipe';
 import { ScenarioComparisonRow, ScenarioSnapshot } from '../../domain/models/scenario.model';
 
 @Component({
   selector: 'app-scenario-comparison',
   standalone: true,
-  imports: [DatePipe, DecimalPipe],
+  imports: [DatePipe, DecimalPipe, DateOnlyPipe],
   templateUrl: './scenario-comparison.component.html',
   styleUrl: './scenario-comparison.component.scss',
 })
 export class ScenarioComparisonComponent {
+  private readonly injector = inject(Injector);
+  @ViewChild('newScenarioNameInput') private newScenarioNameInput?: ElementRef<HTMLInputElement>;
+  @ViewChildren('scenarioSelection', { read: ElementRef }) private scenarioSelectionControls!: QueryList<ElementRef<HTMLInputElement>>;
+
   @Input({ required: true }) scenarios: readonly ScenarioSnapshot[] = [];
   @Input({ required: true }) selectedIds: readonly string[] = [];
   @Input({ required: true }) rows: readonly ScenarioComparisonRow[] = [];
@@ -44,5 +49,22 @@ export class ScenarioComparisonComponent {
 
   rename(id: string, currentName: string): void {
     this.renameScenario.emit({ id, name: this.editedNames[id] ?? currentName });
+  }
+
+  delete(id: string): void {
+    const index = this.scenarios.findIndex((scenario) => scenario.id === id);
+    if (index < 0) return;
+    const nextId = index === this.scenarios.length - 1
+      ? this.scenarios[index - 1]?.id ?? null
+      : this.scenarios[index + 1]?.id ?? null;
+    this.deleteScenario.emit(id);
+    afterNextRender({
+      write: () => {
+        const nextControl = this.scenarioSelectionControls.toArray().find((control) =>
+          control.nativeElement.dataset['scenarioId'] === nextId && !control.nativeElement.disabled,
+        ) ?? this.scenarioSelectionControls.toArray().find((control) => !control.nativeElement.disabled);
+        (nextControl?.nativeElement ?? this.newScenarioNameInput?.nativeElement)?.focus();
+      },
+    }, { injector: this.injector });
   }
 }

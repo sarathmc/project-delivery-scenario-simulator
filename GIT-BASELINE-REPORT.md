@@ -10,7 +10,7 @@
 
 ## Repository discovery
 
-- **Actual project directory:** `E:\Projects\project-delivery-scenario-simulator`.
+- **Actual project directory:** the verified project root.
 - The requested project directory exists, and `git rev-parse --show-toplevel` identifies it as the Git root. The earlier “not a git repository” result is superseded by this inspection.
 - A `.git` **directory** exists in the project root. Git reports a single worktree at this directory; it is not an attached worktree with a separate Git directory.
 - No `.git` entry was found in the project’s immediate child directories or in the parent directory. The sibling `E:\Projects\T-minus-countdown` has its own `.git`, but it is a separate project and must not be assumed to contain this application’s history.
@@ -53,7 +53,7 @@ Do not begin Angular migration from this state. Once a valid repository/history 
 These are **not authorization to run Git mutations**. Start with read-only checks after the owner confirms the intended canonical repository. Do not display or paste a remote URL if it contains credentials.
 
 ```powershell
-Set-Location 'E:\Projects\project-delivery-scenario-simulator'
+Set-Location '<project root>'
 git rev-parse --show-toplevel
 git status --short --branch
 git branch -vv

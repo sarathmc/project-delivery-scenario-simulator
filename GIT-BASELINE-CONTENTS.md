@@ -1,6 +1,6 @@
 # Git Baseline Contents
 
-**Scope:** Proposed initial commit inventory for `E:\Projects\project-delivery-scenario-simulator`. This is a review list, not a staging action.
+**Scope:** Proposed initial commit inventory for the project root. This is a review list, not a staging action.
 
 ## Include after review
 

@@ -15,7 +15,7 @@
 
 ## Local repository and project comparison
 
-- Local root: `E:\Projects\project-delivery-scenario-simulator`.
+- Local root: the verified project root.
 - Local Git metadata has an unborn `main` branch, no local heads/tags or commit, and `origin/main` is reported as gone.
 - The working tree remains unclean: the application and documentation are untracked. The final read-only status check showed no staged files and no commit; `git show-ref --heads --tags` produced no refs (its expected no-ref exit status was 1).
 - The current project has a populated Angular application structure, including `src/`, `e2e/`, `public/`, Angular/package configuration, and project documentation. The remote has no refs, commits, or repository file tree, so there is nothing to compare file-by-file. The current files cannot be matched to any history on this remote.

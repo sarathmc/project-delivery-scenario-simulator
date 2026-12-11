@@ -7,6 +7,7 @@ import { ForecastVisualizationsComponent } from '../../components/forecast-visua
 import { ExplanationPanelComponent } from '../../components/explanation-panel/explanation-panel.component';
 import { AssumptionsPanelComponent } from '../../components/assumptions-panel/assumptions-panel.component';
 import { ScenarioComparisonComponent } from '../../components/scenario-comparison/scenario-comparison.component';
+import { ChartDataDisclosureLabelDirective } from '../../components/chart-data-disclosure-label.directive';
 
 @Component({
   selector: 'app-simulator-dashboard-page',
@@ -18,6 +19,7 @@ import { ScenarioComparisonComponent } from '../../components/scenario-compariso
     ExplanationPanelComponent,
     AssumptionsPanelComponent,
     ScenarioComparisonComponent,
+    ChartDataDisclosureLabelDirective,
   ],
   templateUrl: './simulator-dashboard.page.html',
   styleUrl: './simulator-dashboard.page.scss',

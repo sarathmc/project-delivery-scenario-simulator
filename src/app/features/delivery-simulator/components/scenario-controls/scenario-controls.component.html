@@ -41,11 +41,24 @@
     </label>
     <label class="select-control" for="start-date">
       <span class="control-heading"><span>Plan start date</span></span>
-      <input id="start-date" type="date" [value]="inputs.startDate" (change)="updateStartDate($event)" />
+      <input #startDate id="start-date" type="date" required [value]="displayedStartDate" [attr.aria-invalid]="startDateIssue ? 'true' : null" [attr.aria-describedby]="startDateIssue ? 'start-date-error' : null" (input)="updateStartDate($event)" />
+      @if (startDateIssue; as issue) {
+        <span id="start-date-error" class="field-error" role="alert">{{ issue.message }}</span>
+      }
     </label>
     <label class="toggle-control">
       <span><strong>Model overtime</strong><small>Assume 10% theoretical capacity uplift</small></span>
       <input type="checkbox" [checked]="inputs.overtimeEnabled" (change)="updateOvertime($event)" aria-label="Enable overtime capacity assumption" />
+    </label>
+    <label class="preset-control" for="scenario-preset">
+      <span>Scenario preset</span>
+      <select id="scenario-preset" [value]="selectedPresetId ?? ''" aria-describedby="scenario-preset-description" (change)="updatePreset($event)">
+        <option value="">Custom plan</option>
+        @for (preset of presets; track preset.id) {
+          <option [value]="preset.id">{{ preset.name }}</option>
+        }
+      </select>
+      <span id="scenario-preset-description">{{ selectedPresetDescription }}</span>
     </label>
   </div>
 </section>

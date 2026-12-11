@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ScenarioInputs, ScenarioSnapshot } from '../domain/models/scenario.model';
 import { validateScenarioInputs } from '../domain/validators/scenario.validator';
 import { StorageAdapter } from './storage.adapter';
+import { calculateDeliveryForecast } from '../domain/calculators/delivery.calculator';
 
 const CURRENT_SCENARIO_KEY = 'delivery-simulator.current-scenario';
 const SAVED_SCENARIOS_KEY = 'delivery-simulator.saved-scenarios';
@@ -21,7 +22,7 @@ export class ScenarioRepository {
   }
 
   saveCurrent(inputs: ScenarioInputs): boolean {
-    return this.storage.write(CURRENT_SCENARIO_KEY, JSON.stringify(inputs));
+    return isSupportedScenarioInputs(inputs) && this.storage.write(CURRENT_SCENARIO_KEY, JSON.stringify(inputs));
   }
 
   loadCurrent(): ScenarioInputs | null {
@@ -33,16 +34,11 @@ export class ScenarioRepository {
         this.restoreWarningState = 'Saved current scenario data was invalid and has been ignored.';
         return null;
       }
-      const inputs = parsed as ScenarioInputs;
-      if (
-        Object.keys(inputs).length !== 8 ||
-        typeof inputs.overtimeEnabled !== 'boolean' ||
-        validateScenarioInputs(inputs).length > 0
-      ) {
-        this.restoreWarningState = 'Saved current scenario data was invalid and has been ignored.';
+      if (!isSupportedScenarioInputs(parsed)) {
+        this.restoreWarningState = 'Saved current scenario data is invalid or outside the supported forecast date range and has been ignored.';
         return null;
       }
-      return inputs;
+      return parsed;
     } catch {
       this.restoreWarningState = 'Saved current scenario data could not be read and has been ignored.';
       return null;
@@ -50,7 +46,7 @@ export class ScenarioRepository {
   }
 
   saveScenarios(scenarios: readonly ScenarioSnapshot[]): boolean {
-    return this.storage.write(SAVED_SCENARIOS_KEY, JSON.stringify(scenarios));
+    return scenarios.every(isScenarioSnapshot) && this.storage.write(SAVED_SCENARIOS_KEY, JSON.stringify(scenarios));
   }
 
   loadScenarios(): ScenarioSnapshot[] {
@@ -83,10 +79,18 @@ function isScenarioSnapshot(value: unknown): value is ScenarioSnapshot {
     snapshot.name.trim().length > 0 &&
     typeof snapshot.createdAt === 'string' &&
     typeof snapshot.updatedAt === 'string' &&
-    typeof snapshot.inputs === 'object' &&
-    snapshot.inputs !== null &&
-    Object.keys(snapshot.inputs).length === 8 &&
-    typeof snapshot.inputs.overtimeEnabled === 'boolean' &&
-    validateScenarioInputs(snapshot.inputs).length === 0
+    isSupportedScenarioInputs(snapshot.inputs)
   );
+}
+
+function isSupportedScenarioInputs(value: unknown): value is ScenarioInputs {
+  if (typeof value !== 'object' || value === null) return false;
+  const inputs = value as ScenarioInputs;
+  if (Object.keys(inputs).length !== 8 || typeof inputs.overtimeEnabled !== 'boolean' || validateScenarioInputs(inputs).length > 0) return false;
+  try {
+    calculateDeliveryForecast(inputs);
+    return true;
+  } catch {
+    return false;
+  }
 }

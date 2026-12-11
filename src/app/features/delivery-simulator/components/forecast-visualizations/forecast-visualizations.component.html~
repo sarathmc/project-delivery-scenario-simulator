@@ -1,0 +1,78 @@
+<section class="visual-grid" aria-label="Forecast charts">
+  <article class="panel chart-card" aria-labelledby="delivery-chart-title">
+    <div class="chart-heading"><div><p class="eyebrow">Delivery forecast</p><h2 id="delivery-chart-title">Baseline vs. revised</h2></div><span class="chart-icon" aria-hidden="true">↗</span></div>
+    <div class="chart-area"><canvas baseChart [data]="deliveryData()" [options]="barOptions" [type]="'bar'" role="img" aria-labelledby="delivery-chart-title" aria-describedby="delivery-chart-description"></canvas></div>
+    <p class="chart-summary" id="delivery-chart-description">Compares baseline and revised delivery durations in calendar days from the plan start; weekends are included. Baseline {{ baseline().deliveryDurationCalendarDays }} days · Revised {{ forecast().deliveryDurationCalendarDays }} days.</p>
+    <details class="chart-data-disclosure">
+      <summary>View chart data table</summary>
+      <div class="chart-table-scroll" role="region" aria-label="Delivery duration chart data table" tabindex="0">
+        <table class="chart-data-table" aria-describedby="delivery-chart-description">
+          <caption>Delivery duration in calendar days</caption>
+          <thead><tr><th scope="col">Forecast</th><th scope="col">Calendar days</th></tr></thead>
+          <tbody>
+            @for (row of deliveryRows(); track row.label) {
+              <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </article>
+  <article class="panel chart-card" aria-labelledby="workload-chart-title">
+    <div class="chart-heading"><div><p class="eyebrow">Scope impact</p><h2 id="workload-chart-title">Workload distribution</h2></div><span class="chart-icon chart-icon--gold" aria-hidden="true">＋</span></div>
+    <div class="chart-area"><canvas baseChart [data]="workloadData()" [options]="barOptions" [type]="'bar'" role="img" aria-labelledby="workload-chart-title" aria-describedby="workload-chart-description"></canvas></div>
+    <p class="chart-summary" id="workload-chart-description">Shows remaining work, added scope, and adjusted total in story points. {{ inputs().remainingWorkload }} points remaining + {{ forecast().adjustedWorkload - inputs().remainingWorkload | number:'1.0-1' }} added scope = {{ forecast().adjustedWorkload | number:'1.0-1' }} adjusted points.</p>
+    <details class="chart-data-disclosure">
+      <summary>View chart data table</summary>
+      <div class="chart-table-scroll" role="region" aria-label="Workload chart data table" tabindex="0">
+        <table class="chart-data-table" aria-describedby="workload-chart-description">
+          <caption>Workload in story points</caption>
+          <thead><tr><th scope="col">Workload component</th><th scope="col">Story points</th></tr></thead>
+          <tbody>
+            @for (row of workloadRows(); track row.label) {
+              <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </article>
+  <article class="panel chart-card" aria-labelledby="timeline-chart-title">
+    <div class="chart-heading"><div><p class="eyebrow">Sprint progression</p><h2 id="timeline-chart-title">Remaining workload</h2></div><span class="chart-icon" aria-hidden="true">⌁</span></div>
+    <div class="chart-area"><canvas baseChart [data]="timelineData()" [options]="lineOptions" [type]="'line'" role="img" aria-labelledby="timeline-chart-title" aria-describedby="timeline-chart-description"></canvas></div>
+    <p class="chart-summary" id="timeline-chart-description">Models remaining story points from plan start through each estimated sprint at effective team capacity. Modeled burn-down over {{ forecast().estimatedSprints }} sprints at {{ forecast().effectiveSprintCapacity }} points of total-team capacity per sprint.</p>
+    <details class="chart-data-disclosure">
+      <summary>View chart data table</summary>
+      <div class="chart-table-scroll" role="region" aria-label="Sprint progression chart data table" tabindex="0">
+        <table class="chart-data-table" aria-describedby="timeline-chart-description">
+          <caption>Remaining workload by sprint in story points</caption>
+          <thead><tr><th scope="col">Sprint</th><th scope="col">Remaining story points</th></tr></thead>
+          <tbody>
+            @for (row of timelineRows(); track row.label) {
+              <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </article>
+  <article class="panel chart-card" aria-labelledby="capacity-chart-title">
+    <div class="chart-heading"><div><p class="eyebrow">Team capacity</p><h2 id="capacity-chart-title">Utilized vs. buffer</h2></div><span class="chart-icon chart-icon--green" aria-hidden="true">◉</span></div>
+    <div class="chart-area chart-area--doughnut"><canvas baseChart [data]="capacityData()" [options]="doughnutOptions" [type]="'doughnut'" role="img" aria-labelledby="capacity-chart-title" aria-describedby="capacity-chart-description"></canvas></div>
+    <p class="chart-summary" id="capacity-chart-description">Shows modeled utilization and remaining capacity after sprint rounding, as percentages. {{ forecast().capacityUtilizationPercent | number:'1.0-1' }}% modeled utilization; the remainder is capacity left after sprint rounding.</p>
+    <details class="chart-data-disclosure">
+      <summary>View chart data table</summary>
+      <div class="chart-table-scroll" role="region" aria-label="Capacity chart data table" tabindex="0">
+        <table class="chart-data-table" aria-describedby="capacity-chart-description">
+          <caption>Capacity distribution as a percentage</caption>
+          <thead><tr><th scope="col">Capacity segment</th><th scope="col">Percent</th></tr></thead>
+          <tbody>
+            @for (row of capacityRows(); track row.label) {
+              <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </article>
+</section>

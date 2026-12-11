@@ -1,12 +1,12 @@
 <section class="kpi-grid" aria-label="Delivery forecast summary" aria-live="polite" aria-atomic="true">
   <article class="kpi-card">
     <span class="kpi-label">Baseline completion</span>
-    <strong>{{ baseline.estimatedCompletionDate | date:'mediumDate':'UTC' }}</strong>
+    <strong>{{ baseline.estimatedCompletionDate | dateOnly | date:'mediumDate':'UTC' }}</strong>
     <span class="kpi-footnote">Original plan</span>
   </article>
   <article class="kpi-card kpi-card--accent">
     <span class="kpi-label">Revised completion</span>
-    <strong>{{ forecast.estimatedCompletionDate | date:'mediumDate':'UTC' }}</strong>
+    <strong>{{ forecast.estimatedCompletionDate | dateOnly | date:'mediumDate':'UTC' }}</strong>
     <span class="kpi-footnote">{{ projectedDelayDays >= 0 ? '+' : '' }}{{ projectedDelayDays }} calendar days vs. baseline</span>
   </article>
   <article class="kpi-card">

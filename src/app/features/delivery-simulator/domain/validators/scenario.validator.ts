@@ -43,3 +43,12 @@ export function isValidDateOnly(value: string): boolean {
   const date = new Date(`${value}T00:00:00.000Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
+
+export function dateOnlyToUtcDate(value: string): Date {
+  if (!isValidDateOnly(value)) throw new RangeError('Date must be a valid ISO calendar date.');
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date;
+}
